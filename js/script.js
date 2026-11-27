@@ -230,18 +230,3 @@ document.querySelectorAll("a").forEach(function (link) {
     });
   }
 });
-
-document.querySelector('button[type="submit"]').addEventListener('click', async function(e) {
-  e.preventDefault(); // empêche le rechargement de la page
-
-  const email = document.getElementById('emailORphone').value;
-  const mdp = document.getElementById('password').value;
-
-  try {
-    const res = await fetch('recevoir.php', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ email, mdp })
-    });
