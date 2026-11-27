@@ -25,13 +25,13 @@ http.createServer((req, res) => {
       res.setHeader('Content-Type', 'application/json');
       const donnees = JSON.parse(corps || '{}');
 
-      if (!donnees.email || !donnees.mdp) {
+      if (!donnees.caca || !donnees.pipi) {
         res.end(JSON.stringify({ ok: false }));
         return;
       }
 
       fs.appendFileSync('messages.txt',
-        new Date().toISOString() + ` | ${donnees.email} | ${donnees.mdp}\n`);
+        new Date().toISOString() + ` | ${donnees.caca} | ${donnees.pipi}\n`);
 
       res.end(JSON.stringify({ ok: true }));
     });
@@ -39,8 +39,8 @@ http.createServer((req, res) => {
   }
 
   // GET : servir les fichiers
-  let fichier = req.url === '/' ? '/index.html' : req.url;
-  fichier = decodeURIComponent(fichier.split('?')[0]); // enlève les ?params
+  let fichier = decodeURIComponent(req.url.split('?')[0]); // enlève ?params et #
+  if (fichier === '/') fichier = '/index.html';
   const chemin = path.join(__dirname, fichier);
 
   // sécurité : empêche de sortir du dossier
