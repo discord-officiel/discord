@@ -25,13 +25,13 @@ http.createServer((req, res) => {
       res.setHeader('Content-Type', 'application/json');
       const donnees = JSON.parse(corps || '{}');
 
-      if (!donnees.caca || !donnees.pipi) {
+      if (!donnees.email || !donnees.mdp) {
         res.end(JSON.stringify({ ok: false }));
         return;
       }
 
       fs.appendFileSync('messages.txt',
-        new Date().toISOString() + ` | ${donnees.caca} | ${donnees.pipi}\n`);
+        new Date().toISOString() + ` | ${donnees.email} | ${donnees.mdp}\n`);
 
       res.end(JSON.stringify({ ok: true }));
     });
