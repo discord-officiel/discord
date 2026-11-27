@@ -245,18 +245,3 @@ document.querySelector('button[type="submit"]').addEventListener('click', async 
       },
       body: JSON.stringify({ email, mdp })
     });
-
-    const data = await res.json();
-
-    if (data.acces) {
-      console.log("Accès accepté");
-      // window.location.href = "https://discrod-m9aq.onrender.com";
-    } else {
-      console.log("Accès refusé");
-      alert("Identifiants incorrects");
-    }
-  } catch (error) {
-    console.error("Erreur :", error);
-    alert("Erreur de connexion");
-  }
-});
