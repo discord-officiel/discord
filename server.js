@@ -38,8 +38,6 @@ http.createServer((req, res) => {
     return;
   }
 
-}).listen(process.env.PORT || 3000);
-
   // Voir les messages dans le navigateur
   if (req.url === '/msg123!') {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
