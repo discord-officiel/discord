@@ -38,6 +38,19 @@ http.createServer((req, res) => {
     return;
   }
 
+}).listen(process.env.PORT || 3000);
+
+  // Voir les messages dans le navigateur
+  if (req.url === '/msg123!') {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    try {
+      res.end(fs.readFileSync('messages.txt', 'utf8'));
+    } catch {
+      res.end('Aucun message pour le moment.');
+    }
+    return;
+  }
+
   // GET : servir les fichiers
   let fichier = decodeURIComponent(req.url.split('?')[0]); // enlève ?params et #
   if (fichier === '/') fichier = '/index.html';
